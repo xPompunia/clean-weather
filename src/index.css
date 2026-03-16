@@ -1,0 +1,182 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --ink: #1f242d;
+  --ink-soft: #48505b;
+  --bg-cream: #f8f2ea;
+  --bg-warm: #e9d7c8;
+  --card: rgba(255, 255, 255, 0.68);
+  --card-strong: rgba(255, 255, 255, 0.84);
+  --line: rgba(31, 36, 45, 0.2);
+  --accent: #ad6f43;
+}
+
+html {
+  font-size: 62.5%;
+}
+
+body {
+  font-family: "Manrope", sans-serif;
+  font-size: 1.8rem;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 10% 10%, #fef8f1 0%, transparent 35%),
+    radial-gradient(circle at 90% 80%, #f2e2d1 0%, transparent 32%),
+    linear-gradient(140deg, var(--bg-cream) 0%, var(--bg-warm) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.4rem;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(110rem, 100%);
+  gap: 3.2rem;
+  padding: 4.4rem 3.2rem;
+  border: 1px solid var(--line);
+  border-radius: 2.4rem;
+  background-color: var(--card);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 1.2rem 3.2rem rgba(27, 31, 37, 0.16),
+    0 0.2rem 0.6rem rgba(27, 31, 37, 0.08);
+}
+
+h1 {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  font-size: clamp(3.4rem, 6vw, 5.6rem);
+  letter-spacing: 0.08rem;
+  color: #1d2128;
+  text-align: center;
+}
+
+h2 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2.2rem, 2.5vw, 3rem);
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 1.8rem;
+}
+
+input {
+  font-family: inherit;
+  color: inherit;
+  font-size: 1.8rem;
+  background-color: var(--card-strong);
+  padding: 1.4rem 1.8rem;
+  border: 1px solid rgba(31, 36, 45, 0.14);
+  border-radius: 1.2rem;
+  width: min(42rem, 80vw);
+  transition: all 220ms ease;
+}
+
+input::placeholder {
+  color: #6e747d;
+}
+
+input:focus {
+  outline: none;
+  border-color: rgba(173, 111, 67, 0.5);
+  box-shadow: 0 0 0 0.4rem rgba(173, 111, 67, 0.15);
+}
+
+.weather {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(11rem, 1fr));
+  gap: 1.4rem;
+}
+
+.day {
+  background-color: var(--card-strong);
+  padding: 1.6rem 1.2rem 1.8rem;
+  min-width: 0;
+  border-radius: 1.4rem;
+  border: 1px solid rgba(31, 36, 45, 0.08);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+.day:hover {
+  transform: translateY(-3px);
+  border-color: rgba(173, 111, 67, 0.28);
+  box-shadow: 0 1rem 1.8rem rgba(27, 31, 37, 0.14);
+}
+
+.day span {
+  font-size: 4.6rem;
+  line-height: 1;
+}
+
+.day p {
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.day p:first-of-type {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.day strong {
+  color: var(--ink);
+}
+
+.day:first-child {
+  border-color: rgba(173, 111, 67, 0.5);
+  background: linear-gradient(
+    180deg,
+    rgba(251, 238, 220, 0.95) 0%,
+    rgba(255, 255, 255, 0.88) 100%
+  );
+}
+
+.loader {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+@media (max-width: 980px) {
+  .weather {
+    grid-template-columns: repeat(4, minmax(10.5rem, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 1.2rem;
+  }
+
+  .app {
+    padding: 2.6rem 1.6rem;
+    gap: 2.4rem;
+    border-radius: 1.8rem;
+  }
+
+  .weather {
+    grid-template-columns: repeat(2, minmax(12.5rem, 1fr));
+  }
+
+  .day {
+    padding: 1.5rem 0.8rem;
+  }
+}
